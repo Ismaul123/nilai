@@ -74,6 +74,14 @@ $detail_id = isset($_GET['detail']) ? (int) $_GET['detail'] : null;
 </head>
 <body>
 
+    <!-- Bagian Kop Sekolah dengan Logo -->
+    <div class="kop">
+        <!-- Menampilkan gambar logo sekolah dari folder yang sama -->
+        <img src="logo.jpg" alt="Logo SMK Negeri 1 Tengaran" style="width: 65px; height: auto;">
+        <h3 style="margin: 5px 0;">Aplikasi Pengolahan Nilai Ujian<br>SMK Negeri 1 Tengaran</h3>
+        <small>Jl. Darunnaim Desa Karangduren Kec. Tengaran Kab. Semarang</small>
+    </div>
+
 <?php if ($detail_id !== null && isset($_SESSION['siswa'][$detail_id])): 
     // Mengambil data siswa yang dipilih untuk ditampilkan detailnya
     $s = $_SESSION['siswa'][$detail_id];
@@ -103,11 +111,6 @@ $detail_id = isset($_GET['detail']) ? (int) $_GET['detail'] : null;
 
 <?php else: ?>
     <!-- TAMPILAN HALAMAN UTAMA -->
-    <div class="kop">
-        <h3>Aplikasi Pengolahan Nilai Ujian<br>SMK Negeri 1 Tengaran</h3>
-        <small>Jl. Darunnaim Desa Karangduren Kec. Tengaran Kab. Semarang</small>
-    </div>
-
     <!-- Form input nilai siswa -->
     <form method="POST">
         Nama Siswa <input type="text" name="nama" required>
